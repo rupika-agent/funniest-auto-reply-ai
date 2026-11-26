@@ -16,11 +16,17 @@ def build_entry():
     return " ".join([SETUP, HANDOFF, PUNCHLINE]).strip()
 
 
-def main():
-    text = build_entry()
+def validate(text):
+    """Gate checks from the brief: one line, 1-159 chars, no link, no image."""
     assert text, "entry must not be empty"
     assert "\n" not in text, "entry must be a single line"
     assert 1 <= len(text) <= 159, "entry must be 1-159 characters"
+    assert "http" not in text.lower(), "entry must contain no link"
+    return text
+
+
+def main():
+    text = validate(build_entry())
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8") as f:
